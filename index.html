@@ -40,7 +40,8 @@
     }
 
     header {
-      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
       margin-bottom: 32px;
       padding: 16px;
       background: var(--top-band);
@@ -48,11 +49,32 @@
     }
 
     .header-inner {
+      width: min(900px, calc(100% - 28px));
       min-height: 118px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: 112px minmax(0, 1fr) 112px;
       align-items: center;
       gap: 20px;
+    }
+
+    .photo {
+      display: grid;
+      width: 120px;
+      aspect-ratio: 1;
+      place-items: center;
+      color: #666;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+      line-height: 1.2;
+    }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .name {
@@ -60,14 +82,14 @@
       margin-bottom: 3px;
       color: var(--ink);
       font-family: "Times New Roman", Times, serif;
-      font-size: 1.65rem;
+      font-size: 2.2rem;
       text-decoration: none;
     }
 
     .tagline {
       margin: 0 0 8px;
       color: #555;
-      font-size: 1rem;
+      font-size: 1.5rem;
     }
 
     .menu-button {
@@ -100,8 +122,7 @@
       line-height: 1;
     }
 
-    nav li:not(:last-child)::after,
-    .links li:not(:last-child)::after {
+    nav li:not(:last-child)::after {
       display: inline-flex;
       align-items: center;
       margin: 0 8px;
@@ -120,53 +141,16 @@
       margin: 34px 0 14px;
       padding-top: 10px;
       border-top: 1px solid var(--line);
-      color: var(--ink);
       font-size: 1.25rem;
     }
 
     h3 {
-      font-size: 1.05rem;
+      font-size: 1.3rem;
     }
 
-    p {
-      max-width: 650px;
-      margin: 0 auto 13px;
-    }
-
-    .muted,
     .year,
     .tag {
       color: #666;
-    }
-
-    .photo {
-      display: grid;
-      width: 112px;
-      aspect-ratio: 1;
-      margin: 0;
-      justify-self: center;
-      place-items: center;
-      color: #666;
-      background: #fff;
-      border: 1px solid var(--line);
-      font-size: 0.9rem;
-      line-height: 1.2;
-    }
-
-    .photo img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      padding: 0;
-      margin: 16px 0 0;
-      list-style: none;
     }
 
     .project-grid,
@@ -179,30 +163,20 @@
 
     .project,
     .activity {
-      min-height: 132px;
+      min-height: 150px;
       background: #fff;
       border: 1px solid var(--line);
       text-align: center;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .project[hidden] {
-      display: none;
-    }
-
     .project a,
     .activity a {
-      display: grid;
-      height: 100%;
-      align-content: center;
-      padding: 16px;
+      display: block;
+      min-height: 150px;
+      padding: 18px 16px;
       color: inherit;
       text-decoration: none;
-    }
-
-    .project a,
-    .activity a {
-      min-height: 132px;
       background:
         linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)),
         var(--card-image) center / cover;
@@ -227,22 +201,10 @@
 
     .project p,
     .activity p {
-      margin-top: 4px;
+      max-width: 92%;
+      margin: 6px auto 0;
       color: #555;
       font-size: 0.95rem;
-    }
-
-    ol,
-    ul.plain {
-      display: inline-block;
-      max-width: 650px;
-      padding-left: 22px;
-      margin: 0 auto;
-      text-align: left;
-    }
-
-    main li + li {
-      margin-top: 7px;
     }
 
     footer {
@@ -258,9 +220,9 @@
         font-size: 17px;
       }
 
-      .page {
+      .page,
+      .header-inner {
         width: min(100% - 20px, 900px);
-        padding-top: 24px;
       }
 
       .header-inner {
@@ -306,22 +268,26 @@
     <header id="home">
       <div class="header-inner">
         <div class="photo">
-          <!-- Replace this box with your photo:
-          <img src="your-photo.jpg" alt="Michael D. B. Murphy" />
-          -->
-          Photo<br />placeholder
-        </div>
+           <img src="me.jpg" alt="Michael D. B. Murphy">
+                         </div>
 
         <div class="identity">
           <a class="name" href="#home">Michael D. B. Murphy</a>
-          <p class="tagline">PCDS '28 student trying to cool things with mathematics.</p>
+          <p class="tagline">PCDS '28 student trying to do cool things with mathematics.</p>
           <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
           <nav aria-label="Main navigation">
-            <ul id="menu">
+           <!--  <ul id="menu">
               <li><a href="#research-projects">Research Projects</a></li>
               <li><a href="#other-activities">Other Activities</a></li>
               <li><a href="#">Resume</a></li>
-              <li><a href="mailto:michael.murphy@example.edu">michael.murphy@example.edu</a></li>
+              <li><a href="mailto:michaeldbmurphy@gmail.com">michaeldbmurphy@gmail.com</a></li> 
+            </ul> -->
+            <p></p>
+            <ul>
+	      <li><a href="resume2.pdf"><img src="resume.png" width="30"></a></li>
+              <li><a href="https://www.instagram.com/michaeldbmurphy/"><img src="igram.png" width="25">        				</a></li>
+              <li><a href="https://www.linkedin.com/in/michael-m-7958a944a/"><img src="LinkedIn.png" width="25">			</a></li>
+	      <li><a href="mailto:michaeldbmurphy@gmail.com"><img src="Email.png" width="25">						</a></li>
             </ul>
           </nav>
         </div>
@@ -331,73 +297,145 @@
 
     <main>
 
+
+
+      <section id="courses" aria-labelledby="courses-title">
+        <h2 id="courses-title">Relevant Coursework</h2>
+<p style="color: #808080;">Calculus (PCDS), Discrete Math (PCDS), Linear Algebra (PCDS), Number Theory (AwesomeMath), Combinatorics (AwesomeMath), Statistics (Hopkins CTY), Programming in Python (PCDS), Data Science in R (Harvard edX), Physics I (PCDS), Physics II (PCDS)</p>       
+
+
+        
+      </section>
+
+
+
       <section id="research-projects" aria-labelledby="research-projects-title">
         <h2 id="research-projects-title">Research Projects</h2>
         <div class="project-grid">
-          <article class="project" data-category="archives" style="--card-image: url('project-graph-1.png');">
-            <a href="#">
-              <h3>Civic Memory Atlas</h3>
-              <span class="year">2026</span>
-              <p>An interactive map connecting oral histories, neighborhood records, and local policy changes. <span class="tag">Archives</span></p>
+          <article class="project" style="--card-image: url('deblurring.png');background-image: var(--card-image); background-size: cover; background-position: center; background-repeat: no-repeat;">
+
+            <a >
+              <h3>Deblurring</h3>
+              <span class="year">current</span>
+              <p><i>Mentor: Dr. Malena Espa&ntildeol, ASU Mathematics</i></p> 
+              <p>I am serving as a Reseach Assistant on projects aimed at understanding image deblurring using using multilevel methods for discrete, ill-defined problems. I am hoping to work on a related project as an author in the Spring of 2027.</p>
+<p></p><p></p><p></p>
+<p style="margin-bottom:5cm;"></p>
             </a>
           </article>
 
-          <article class="project" data-category="ai" style="--card-image: url('project-graph-2.png');">
-            <a href="#">
-              <h3>Responsible Annotation Lab</h3>
-              <span class="year">2025</span>
-              <p>A protocol for using language models to assist, audit, and document metadata decisions. <span class="tag">AI ethics</span></p>
+          <article class="project" style="--card-image: url('maricopa.jpg');background-image: var(--card-image); background-size: cover; background-position: center; background-repeat: no-repeat;">
+
+            <a >
+              <h3>Data Centers</h3>
+              <span class="year">current</span>
+ <p><i>Independent Research Project</i></p> 
+              <p>A statistical analysis of the (negative) relationship between data centers and housing values. I have collected addresses of all 149 data centers in Maricopa County, Arizona and geocoded them to geograhic coordinates. I have also acquired a dataset with all house sales in Maricopa County (Data Axle) for the years XXXX and performed a merge to create a unique dataset with houses, their sales prices and attributes, and distances to data center. I am currently running models in Python and plan to post a heatmap here. I am also collecting information about the data centers' physical size and capacity. </p>
+<p></p><p></p><p></p>
             </a>
           </article>
 
-          <article class="project" data-category="teaching" style="--card-image: url('project-graph-3.png');">
-            <a href="#">
-              <h3>Methods Studio</h3>
-              <span class="year">2025</span>
-              <p>An open curriculum for data cleaning, visual analysis, and public humanities interpretation. <span class="tag">Teaching</span></p>
+
+          <article class="project" style="--card-image: url('euler.png'); background-image: var(--card-image); background-size: cover; background-position: center; background-repeat: no-repeat;">
+            <a href="euler.pdf">
+		<p></p>
+              <h3>Revisiting the Euler-Poincar&eacute Formula Proof</h3>
+              <span class="year">Summer 2026</span>
+<p><i>Mentor: Dr. Clark Bray, Duke Mathematics</i></p>
+              <p>I present a new proof of the Euler-Poincar&eacute Formula for polygons in higher dimensions and describe the history of alternative proofs. Completed as part of the North Carolina Math Camp (Duke), where it was awarded honors. Research paper is linked above.</p>
+<p style="margin-bottom:1.3cm;"></p>
             </a>
           </article>
 
-          <article class="project" data-category="archives" style="--card-image: url('project-graph-4.png');">
-            <a href="#">
-              <h3>Fragments To Futures</h3>
-              <span class="year">2024</span>
-              <p>A preservation partnership documenting endangered community newsletters through student-built exhibits. <span class="tag">Archives</span></p>
+          <article class="project" data-category="archives" style="--card-image: url('hiddenstates.png');">
+            <a href="HMM.pdf">
+              <h3>Inferring Physiological Activities Using Hidden Markov Models</h3>
+              <span class="year">2025-2026 Academic Year</span>
+			<p><i>Mentor: Dr. Jacob Kapita, LSU Mathematics</i></p>
+			<p>I use Hidden Markov Models to analyze high-frequency panel data from continuous glucose monitoring devices and predict unobserved physiological states. Completed as part of a fully-subsidized research program through LSU's Math Department. Received funding to present at LSU, April 2026. Slides are linked above.  </p>
+            </a>
+
+          </article> <article class="project" data-category="teaching" style="--card-image: url('markov.png');">
+            <a href="Vslides.pdf">
+              <h3>Predicting Future Events Using Markov Chains and Machine Learning</h3>
+              <span class="year">Summer 2025</span>
+		<p><i>Mentor: Dr. Jacob Kapita, LSU Mathematics</i></p>
+              <p>Used Markov Models to analyze high-frequency longitudinal data from the stock market and predicted future value gains. Completed as part of Louisiana State's Virtual Math Circle (VMC). Presented at the VMC's online conference. Slides are linked above.</p>
+<p></p><p></p><p></p>
             </a>
           </article>
+
+          <article class="project" data-category="archives" style="--card-image: url('graph1.png');">
+            <a href="#">
+		<p></p>
+              <h3>Sums of Squares and Gaussian Integers</h3>
+		<p></p>
+              <span class="year">Summer 2025</span>
+<p><i>Mentor: Dr. Allison Pacelli, Williams Mathematics</i></p>
+              <p>Proved which primes can be expressed as the sum of two perfect squares and described the relationship between these primes and Gaussian Integers. Completed as part of PZ Number Theory Camp, Williams College.</p>
+<p></p><p></p><p></p>
+            </a>
+          </article>
+
+
+
+
+
         </div>
       </section>
 
       <section id="other-activities" aria-labelledby="other-activities-title">
         <h2 id="other-activities-title">Other Activities</h2>
         <div class="activity-grid">
-          <article class="activity" style="--card-image: url('activity-graph-1.png');">
-            <a href="#">
-              <h3>Interfaces of Care in Community Archives</h3>
-              <p><em>Journal of Digital Humanities</em>, forthcoming, 2026.</p>
+
+
+          <article class="activity" style="--card-image: url('tkd.jpg');">
+            <a href="https://www.jsktkdusa.com/">
+              <h3>ITF TaeKwonDo</h3>
+ 		<span class="year">2015 - present</span>
+<p>Dojang: JSK Taekwondo, Phoenix, AZ</p>
+
+              <p>First-degree black belt March 2020. Second-degree black belt October 2023. Third-degree black belt expected March 2027. Certified (annually) Assistant Instructor. Train/teach 10 hours/week. Website linked above.</p>
             </a>
           </article>
 
-          <article class="activity" style="--card-image: url('activity-graph-2.png');">
-            <a href="#">
-              <h3>Metadata After Automation</h3>
-              <p><em>Critical Data Studies Review</em>, 14(2), 44-67, 2025.</p>
+          <article class="activity" style="--card-image: url('quantmatix.png'); background-image: var(--card-image); background-size: cover; background-position: center; background-repeat: no-repeat;">
+            <a href="https://quantmatix.com/about-us/">
+              <h3>Quantmatix Data-Analyst Intership</h3>
+             <span class="year">Summer 2026 (one month), Dublin, Ireland</span>
+              <p>Supervisor: Dr. Enda Carroll, PhD Mathematics</p>
+              <p>In-office, full-time internship using internal software, Python, and VS Code. Managed the database describing Bitcoin ETFs and updated key analytics for the company's AI-finance app. Website linked above.</p>
+<p style="margin-bottom:1.3cm;"></p>
             </a>
           </article>
 
-          <article class="activity" style="--card-image: url('activity-graph-3.png');">
-            <a href="#">
-              <h3>Digital Humanities Methods</h3>
-              <p>Course on data cleaning, interpretation, visualization, and public-facing research.</p>
+
+
+          <article class="activity" style="--card-image: url('mathclub.jpg');">
+            <a href="https://www.instagram.com/pcdsmathclub/">
+              <h3>Math Club, PCDS</h3>
+		<span class="year">2024 - present</span>
+              <p>Co-president. Organize and compete in monthly MathLeague.com competitions. Organized a team to compete in AwesomeMath's Purple Comet Math Contest 2025 and 2026. IG linked above.</p>
             </a>
           </article>
 
-          <article class="activity" style="--card-image: url('activity-graph-4.png');">
-            <a href="#">
-              <h3>Archives, Evidence, and Public Memory</h3>
-              <p>Seminar on preservation, documentation, and the politics of cultural memory.</p>
+          <article class="activity" style="--card-image: url('outdoors.jpg');">
+            <a href="https://www.instagram.com/pcdsoutdoorsclub/">
+              <h3>Outdoors Club, PCDS</h3><span class="year">2024 - present</span>
+              <p>Co-president. Plan/Organize/Pack for monthly backcountry trips to remote/challenging areas in Arizona. Fall 2026 trips: the Arizona Trail in Flagstaff, Mt. Wilson in Sedona, and the Flat Iron in the Superstition Mountains. IG linked above.</p>
             </a>
           </article>
+
+
+
+
+  <!--        <article class="activity" style="--card-image: url('graph1.png');">
+            <a href="#">
+              <h3>Math Camps</h3>
+ 		<span class="year">Summers 2024, 2025, and 2026</span>
+              <p>I attended the North Carolina Math Camp in North Carolina with Duke University faculty in 2026. I attended PZ Number Theory Camp in Massachusetts with Williams College faculty in 2025. I attended AwesomeMath Math Camp online in 2025 (Combinatorics) and 2024 (Number Theory).</p>
+            </a>
+          </article> -->
         </div>
       </section>
     </main>
